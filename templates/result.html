@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Result</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h2>Original and Detection Results</h2>
+
+    <div class="container">
+        <div>
+            <h3>Original Image</h3>
+            <img src="{{ original_img }}" alt="Original Image">
+        </div>
+
+        <div>
+            <h3>Baseline Classification</h3>
+            <img src="{{ baseline_img }}" alt="Baseline Detection">
+            <ul>
+                {% for obj in baseline_objects %}
+                    <li>
+                        {{ obj.class }} - Confidence: {{ (obj.confidence * 100)|round(0) }}%
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div>
+            <h3>SOTA Detection</h3>
+            <img src="{{ sota_img }}" alt="SOTA Detection">
+            <ul>
+                {% for obj in sota_objects %}
+                    <li>
+                        {{ obj.class }} - Confidence: {{ (obj.confidence * 100)|round(0) }}%
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <a href="/">Upload another image</a>
+</body>
+</html>

@@ -1,0 +1,6 @@
+train: ./household_dataset/train
+val: ./household_dataset/val
+test: ./household_dataset/test
+
+nc: 5
+names: ['book', 'chair', 'cup', 'pillow', 'towel']
